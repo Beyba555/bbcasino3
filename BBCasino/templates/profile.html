@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="heading">
+    <h1>{{ profile_title }}</h1>
+    <p>{{ data_notice }}</p>
+  </section>
+  <section class="stats">
+    <p>{{ rounds_played }}: <strong>{{ stats.played }}</strong></p>
+    <p>{{ rounds_won }}: <strong>{{ stats.won }}</strong></p>
+    <p>{{ net_result }}: <strong>{{ stats.net }} ₸</strong></p>
+  </section>
+  <section class="info">
+    <p>{{ account_name }}: <strong>{{ g.user.username }}</strong></p>
+    <p>{{ registered }}: <strong>{{ g.user.created_at[:10] }}</strong></p>
+    <p>{{ balance }}: <strong>{{ g.user.balance }} ₸</strong></p>
+  </section>
+{% endblock %}

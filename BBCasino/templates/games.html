@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="hero">
+    <p class="label">{{ greeting }}, {{ g.user.username }}</p>
+    <h1>{{ games_title }}</h1>
+    <h2>{{ balance }}: {{ g.user.balance }} ₸</h2>
+  </section>
+
+  <section class="info team-preview">
+    <div class="section-heading">
+      <h2>{{ team_title }}</h2>
+      <p class="section-note">{{ team_description }}</p>
+    </div>
+    <div class="team-list">
+      <article class="team-card">
+        <img src="{{ url_for('static', filename='casino_host_1.jpg') }}" alt="{{ team_role_one }} — {{ fictional_character_alt }}">
+        <div class="team-card-copy">
+          <h3>{{ team_role_one }}</h3>
+          <p>{{ team_text_one }}</p>
+        </div>
+      </article>
+      <article class="team-card">
+        <img src="{{ url_for('static', filename='casino_host_2.jpg') }}" alt="{{ team_role_two }} — {{ fictional_character_alt }}">
+        <div class="team-card-copy">
+          <h3>{{ team_role_two }}</h3>
+          <p>{{ team_text_two }}</p>
+        </div>
+      </article>
+      <article class="team-card">
+        <img src="{{ url_for('static', filename='casino_host_3.jpg') }}" alt="{{ team_role_three }} — {{ fictional_character_alt }}">
+        <div class="team-card-copy">
+          <h3>{{ team_role_three }}</h3>
+          <p>{{ team_text_three }}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="info">
+    <h2>{{ daily_reward_title }}</h2>
+    <p>{{ daily_reward_description }}</p>
+    {% if daily_reward_claimed %}
+      <p>{{ daily_reward_claimed_message }}</p>
+    {% elif daily_reward_achieved %}
+      <p>{{ daily_reward_unlocked }}</p>
+      <form action="{{ url_for('claim_daily_reward') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="button" type="submit">{{ daily_reward_button }}</button>
+      </form>
+    {% else %}
+      <p>{{ daily_streak_message }}</p>
+    {% endif %}
+  </section>
+
+  <section class="games">
+    <article class="game">
+      <p class="label">♠ {{ rules }}</p>
+      <h2>{{ slots }}</h2>
+      <p>{{ slots_description }}</p>
+      <p>{{ slots_rules }}</p>
+      <form action="{{ url_for('play_game', game_code='slots') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>{{ wager }}
+          <input name="stake" type="number" min="1" max="1000000" value="100" required>
+        </label>
+        <button class="button" type="submit">{{ spin }}</button>
+      </form>
+    </article>
+
+    <article class="game">
+      <p class="label">⚄ {{ rules }}</p>
+      <h2>{{ dice }}</h2>
+      <p>{{ dice_description }}</p>
+      <p>{{ dice_rules }}</p>
+      <form action="{{ url_for('play_game', game_code='dice') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>{{ wager }}
+          <input name="stake" type="number" min="1" max="1000000" value="100" required>
+        </label>
+        <label><input type="radio" name="choice" value="low" required>{{ roll_low }}</label>
+        <label><input type="radio" name="choice" value="high">{{ roll_high }}</label>
+        <button class="button" type="submit">{{ play }}</button>
+      </form>
+    </article>
+  </section>
+
+  <section class="info">
+    <h2>{{ disclaimer_title }}</h2>
+    <p>{{ disclaimer }}</p>
+  </section>
+{% endblock %}

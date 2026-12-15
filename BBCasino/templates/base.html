@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="{{ current_language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BBCasino</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}">♠ BBCasino</a>
+
+    {% if g.user %}
+    <nav>
+      <a href="{{ url_for('games_page') }}">{{ games }}</a>
+      <a href="{{ url_for('history') }}">{{ history }}</a>
+      <a href="{{ url_for('profile') }}">{{ profile }}</a>
+    </nav>
+    {% endif %}
+
+    <div class="header-actions">
+      {% if g.user %}
+      <span class="balance">{{ g.user.balance }} ₸</span>
+      <form action="{{ url_for('logout') }}" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="button button-dark" type="submit">{{ logout }}</button>
+      </form>
+      {% else %}
+      <a class="button button-dark" href="{{ url_for('login') }}">{{ login }}</a>
+      {% endif %}
+
+      <form action="{{ url_for('change_language') }}" method="post" class="language-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <label for="language">{{ language_label }}</label>
+        <select id="language" name="language">
+          <option value="ru" {% if current_language == "ru" %}selected{% endif %}>RU</option>
+          <option value="kk" {% if current_language == "kk" %}selected{% endif %}>KZ</option>
+          <option value="en" {% if current_language == "en" %}selected{% endif %}>EN</option>
+        </select>
+        <button class="button button-dark" type="submit">OK</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="page">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="message {{ category }}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">{{ footer }} · BBCasino</footer>
+</body>
+</html>

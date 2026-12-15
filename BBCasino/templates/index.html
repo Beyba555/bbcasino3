@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block content %}
+<nav class="menu container">
+  <a href="#about">{{ about_title }}</a>
+  <a href="#steps">{{ process_title }}</a>
+  <a href="#projects">{{ games }}</a>
+  <a href="#team">{{ casino_team }}</a>
+  <a href="#safety">{{ safety_title }}</a>
+</nav>
+
+<section class="hero" id="top">
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <p class="label age-rating">{{ age_rating }} · {{ virtual_currency }}</p>
+      <h1>{{ welcome }}</h1>
+      <h2>{{ motto }}</h2>
+      <p class="hero-pitch">{{ hero_pitch }}</p>
+      <p>{{ tagline }}</p>
+      <a class="button" href="{{ url_for('register') }}">{{ create_account }}</a>
+      <p class="age-notice">{{ age_notice }}</p>
+    </div>
+    <figure class="hero-main-image">
+      <img
+        src="{{ url_for('static', filename='5249233816163918730.jpg') }}"
+        alt="{{ hero_image_alt }}"
+      >
+      <figcaption>{{ age_rating }} · BBCasino</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section team" id="team">
+  <div class="container">
+    <div class="section-heading">
+      <h2>{{ team_title }}</h2>
+      <p class="section-note">{{ team_description }}</p>
+    </div>
+    <div class="team-list">
+      <article class="team-card">
+        <img src="{{ url_for('static', filename='casino_host_1.jpg') }}" alt="{{ team_role_one }} — {{ fictional_character_alt }}">
+        <div class="team-card-copy">
+          <h3>{{ team_role_one }}</h3>
+          <p>{{ team_text_one }}</p>
+        </div>
+      </article>
+      <article class="team-card">
+        <img src="{{ url_for('static', filename='casino_host_2.jpg') }}" alt="{{ team_role_two }} — {{ fictional_character_alt }}">
+        <div class="team-card-copy">
+          <h3>{{ team_role_two }}</h3>
+          <p>{{ team_text_two }}</p>
+        </div>
+      </article>
+      <article class="team-card">
+        <img src="{{ url_for('static', filename='casino_host_3.jpg') }}" alt="{{ team_role_three }} — {{ fictional_character_alt }}">
+        <div class="team-card-copy">
+          <h3>{{ team_role_three }}</h3>
+          <p>{{ team_text_three }}</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container about-layout">
+    <h2>{{ about_title }}</h2>
+    <div class="about-content">
+      <p>{{ about_text }}</p>
+      <div class="facts">
+        <div class="fact">
+          <span class="fact-value">10 000 ₸</span>
+          <span>{{ starting_balance }}</span>
+        </div>
+        <div class="fact">
+          <span class="fact-value">2</span>
+          <span>{{ games }}</span>
+        </div>
+        <div class="fact">
+          <span class="fact-value">0 ₸</span>
+          <span>{{ real_money }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section steps" id="steps">
+  <div class="container">
+    <div class="section-heading">
+      <h2>{{ process_title }}</h2>
+      <p class="section-note">{{ process_note }}</p>
+    </div>
+    <div class="steps-list">
+      <article class="step">
+        <span class="step-number">01</span>
+        <h3>{{ register }}</h3>
+        <p>{{ process_account }}</p>
+      </article>
+      <article class="step">
+        <span class="step-number">02</span>
+        <h3>{{ games }}</h3>
+        <p>{{ process_play }}</p>
+      </article>
+      <article class="step">
+        <span class="step-number">03</span>
+        <h3>{{ history }}</h3>
+        <p>{{ process_result }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section projects" id="projects">
+  <div class="container">
+    <div class="section-heading">
+      <h2>{{ games }}</h2>
+      <p class="section-note">{{ projects_note }}</p>
+    </div>
+    <div class="projects-list">
+      <article class="project">
+        <span class="project-symbol" aria-hidden="true">♠</span>
+        <h3>{{ slots }}</h3>
+        <p>{{ slots_description }}</p>
+        <p>{{ slots_rules }}</p>
+      </article>
+      <article class="project">
+        <span class="project-symbol" aria-hidden="true">⚄</span>
+        <h3>{{ dice }}</h3>
+        <p>{{ dice_description }}</p>
+        <p>{{ dice_rules }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section safety" id="safety">
+  <div class="container">
+    <div class="section-heading">
+      <h2>{{ safety_title }}</h2>
+    </div>
+    <div class="safety-list">
+      <article class="safety-card">
+        <h3>{{ real_money }}</h3>
+        <p>{{ no_real_money }}</p>
+      </article>
+      <article class="safety-card">
+        <h3>{{ virtual_currency }}</h3>
+        <p>{{ disclaimer }}</p>
+      </article>
+      <article class="safety-card">
+        <h3>{{ history }}</h3>
+        <p>{{ data_notice }}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+{% endblock %}

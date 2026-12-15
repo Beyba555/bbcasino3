@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+  <section class="heading">
+    <h1>{{ history_title }}</h1>
+    <p>{{ data_notice }}</p>
+  </section>
+  {% if transactions %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>{{ date }}</th>
+            <th>{{ operation }}</th>
+            <th>{{ change }}</th>
+            <th>{{ balance_after }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in transactions %}
+            <tr>
+              <td>{{ item.created_at }}</td>
+              <td>
+                {% if item.kind == "starting" %}
+                  {{ starting_credit }}
+                {% elif item.kind == "refill" %}
+                  {{ refill_credit }}
+                {% elif item.kind == "daily_reward" %}
+                  {{ daily_reward_credit }}
+                {% else %}
+                  {{ game_round }} · {{ translations[item.game_code] }} · {{ translations[item.result_code] }}
+                  <small class="table-detail">{{ item.result_detail }} · {{ stake_label }} {{ item.stake }} ₸</small>
+                {% endif %}
+              </td>
+              <td>{{ item.amount }} ₸</td>
+              <td>{{ item.balance_after }} ₸</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="info">{{ history_empty }}</p>
+  {% endif %}
+{% endblock %}
